@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ILARA — Jewellery, considered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --ivory: #FBF8F3;
+    --ivory-2: #F1E9DC;
+    --stone: #E2D9C7;
+    --charcoal: #24211B;
+    --charcoal-2: #0C0B09;
+    --champagne: #C9A96A;
+    --gold-line: #A3813E;
+    --ink: #24211B;
+    --white: #FFFFFF;
+    --smoke: #6E6656;
+
+    --serif: 'Italiana', serif;
+    --serif-italic: 'Cormorant Garamond', serif;
+    --sans: 'Jost', sans-serif;
+
+    --edge: clamp(24px, 6vw, 96px);
+    --edge-tight: clamp(20px, 4vw, 56px);
+
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background: var(--champagne); color: var(--charcoal-2); }
+
+  /* subtle film grain, fixed, cheap */
+  .grain{
+    position:fixed; inset:0; z-index:999; pointer-events:none;
+    opacity:.035; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .eyebrow{
+    font-family: var(--sans); font-size:11px; font-weight:600;
+    letter-spacing:.22em; text-transform:uppercase; color: var(--gold-line);
+  }
+
+  .serif{ font-family: var(--serif); }
+
+  /* ============ REVEAL / FOCUS-PULL SIGNATURE ============ */
+  .reveal{
+    opacity:0;
+    filter: blur(10px);
+    transform: translateY(28px) scale(1.015);
+    transition: opacity 1.15s var(--ease), filter 1.15s var(--ease), transform 1.15s var(--ease);
+    will-change: opacity, filter, transform;
+  }
+  .reveal.in{ opacity:1; filter: blur(0); transform: translateY(0) scale(1); }
+  .reveal.d1{ transition-delay:.08s; }
+  .reveal.d2{ transition-delay:.16s; }
+  .reveal.d3{ transition-delay:.24s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ transition: opacity .5s ease; filter:none; transform:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ============ LIGHT-CATCH (cursor-tracked specular) ============ */
+  .catch{ position:relative; overflow:hidden; }
+  .catch::after{
+    content:"";
+    position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(220px 220px at var(--mx,50%) var(--my,20%),
+      rgba(255,255,255,.55), rgba(255,255,255,0) 60%);
+    mix-blend-mode: overlay;
+    opacity:0; transition: opacity .4s ease;
+  }
+  .catch:hover::after{ opacity:1; }
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 28px var(--edge);
+    mix-blend-mode: difference;
+  }
+  .wordmark{
+    font-family: var(--serif); font-weight:500; font-size:20px;
+    letter-spacing:.06em; color: var(--white);
+  }
+  nav.links{ display:flex; gap: clamp(18px,3vw,40px); }
+  nav.links a{
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color: var(--white); font-weight:500;
+  }
+  @media (max-width:720px){ nav.links{ display:none; } }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; min-height:100svh; width:100%;
+    display:flex; align-items:flex-end;
+    background: var(--charcoal-2);
+    overflow:hidden;
+  }
+  .hero-media{
+    position:absolute; inset:0;
+    filter: grayscale(.15) contrast(1.05) brightness(.72);
+  }
+  .hero-media img{ transform: scale(1.06); }
+  .hero-scrim{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(12,11,9,.35) 0%, rgba(12,11,9,.15) 35%, rgba(12,11,9,.85) 100%);
+  }
+  .hero-inner{
+    position:relative; z-index:2; width:100%;
+    padding: 0 var(--edge) clamp(56px,9vw,110px);
+    display:flex; flex-direction:column; gap:22px;
+  }
+  .hero h1{
+    font-family: var(--serif); font-weight:400;
+    font-size: clamp(52px, 10vw, 132px);
+    line-height:.98; color: var(--white); letter-spacing:-.01em;
+    max-width: 16ch;
+  }
+  .hero h1 em{ font-family: var(--serif-italic); font-style:italic; font-weight:500; color: var(--champagne); }
+  .hero p.sub{
+    max-width:38ch; color: rgba(255,253,249,.78);
+    font-size: clamp(15px,1.6vw,18px); font-weight:400; line-height:1.6;
+  }
+  .scroll-cue{
+    position:absolute; left:var(--edge); bottom:28px; z-index:2;
+    display:flex; align-items:center; gap:10px;
+    color: rgba(255,253,249,.65); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background: rgba(255,253,249,.4); position:relative; overflow:hidden; }
+  .scroll-cue .line::after{
+    content:""; position:absolute; left:0; top:-100%; width:100%; height:100%;
+    background: var(--champagne);
+    animation: dropline 2.4s var(--ease) infinite;
+  }
+  @keyframes dropline{ 0%{ top:-100%; } 60%{ top:100%; } 100%{ top:100%; } }
+
+  /* ============ SECTION SHELL ============ */
+  section{ position:relative; padding: clamp(80px,12vw,160px) var(--edge); }
+  .max{ max-width:1400px; margin:0 auto; }
+
+  /* ============ MANIFESTO ============ */
+  .manifesto{
+    text-align:center; display:flex; flex-direction:column; align-items:center; gap:32px;
+  }
+  .hairline{ width:1px; height:56px; background: var(--gold-line); opacity:.5; }
+  .manifesto blockquote{
+    font-family: var(--serif-italic); font-style:italic; font-weight:500;
+    font-size: clamp(28px, 4.4vw, 50px); line-height:1.3;
+    max-width:18ch; color: var(--charcoal);
+  }
+
+  /* ============ IDENTITY (split) ============ */
+  .identity{ background: var(--ivory-2); }
+  .split{
+    display:grid; grid-template-columns: 1fr 1fr; gap: clamp(32px,6vw,90px); align-items:center;
+  }
+  .split .frame{ aspect-ratio: 4/5; border-radius:2px; }
+  .split .copy h2{
+    font-family:var(--serif); font-weight:400; font-size: clamp(30px,4vw,50px);
+    line-height:1.12; margin: 14px 0 24px; max-width:12ch;
+  }
+  .split .copy p{ max-width:46ch; color:var(--charcoal); font-size:16px; line-height:1.75; }
+  @media (max-width:860px){ .split{ grid-template-columns:1fr; } }
+
+  /* ============ COLLECTIONS (horizontal) ============ */
+  .collections-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:44px; flex-wrap:wrap; }
+  .collections-head h2{ font-family:var(--serif); font-weight:400; font-size:clamp(30px,4vw,48px); margin-top:12px; max-width:14ch; }
+  .collections-head p{ max-width:34ch; color:var(--smoke); font-size:15px; line-height:1.6; }
+
+  .rail{
+    display:flex; gap: clamp(16px,2vw,28px); overflow-x:auto; scroll-snap-type:x proximity;
+    padding-bottom:12px; margin: 0 calc(var(--edge) * -1); padding-left:var(--edge); padding-right:var(--edge);
+    -ms-overflow-style:none; scrollbar-width:none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 98%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 98%, transparent 100%);
+  }
+  .rail::-webkit-scrollbar{ display:none; }
+  .rail-card{
+    flex: 0 0 clamp(240px, 30vw, 380px); scroll-snap-align:start; cursor:pointer;
+  }
+  .rail-card .frame{ aspect-ratio: 3/4; border-radius:2px; margin-bottom:16px; filter:saturate(.92) contrast(1.02); }
+  .rail-card h3{ font-family:var(--serif-italic); font-style:italic; font-weight:500; font-size:23px; }
+  .rail-card span{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--smoke); margin-top:5px; }
+
+  /* ============ CRAFT (dark) ============ */
+  .craft{ background: var(--charcoal-2); color: var(--ivory); }
+  .craft .split .copy h2{ color: var(--ivory); }
+  .craft .split .copy p.lead{ color: rgba(251,248,243,.72); font-size:16px; margin-bottom:28px; max-width:46ch; }
+  .craft ul{ list-style:none; display:flex; flex-direction:column; gap:22px; }
+  .craft li{
+    display:flex; gap:18px; align-items:flex-start;
+    border-top:1px solid rgba(251,248,243,.14); padding-top:22px;
+    font-size:15px; line-height:1.7; color: rgba(251,248,243,.82); max-width:52ch;
+  }
+  .craft li::before{ content:"—"; color: var(--champagne); flex-shrink:0; }
+
+  /* ============ TRUST ============ */
+  .trust-grid{
+    display:grid; grid-template-columns: repeat(4,1fr); gap: clamp(24px,4vw,40px);
+  }
+  .trust-grid .item{ border-top:1px solid var(--stone); padding-top:22px; }
+  .trust-grid h4{ font-family:var(--serif-italic); font-weight:500; font-style:italic; font-size:21px; margin-bottom:10px; }
+  .trust-grid p{ font-size:14.5px; color:var(--smoke); line-height:1.65; }
+  @media (max-width:860px){ .trust-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .trust-grid{ grid-template-columns:1fr; } }
+
+  /* ============ PRODUCTS ============ */
+  .products-head{ margin-bottom:48px; }
+  .products-head h2{ font-family:var(--serif); font-weight:400; font-size:clamp(30px,4vw,48px); }
+  .product-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap: clamp(20px,2.4vw,32px); }
+  .product-card .frame{ aspect-ratio: 4/5; border-radius:2px; margin-bottom:16px; }
+  .product-card h3{ font-size:15.5px; font-weight:500; }
+  .product-card .meta{ display:flex; justify-content:space-between; align-items:baseline; margin-top:6px; }
+  .product-card .meta span{ font-size:14px; color:var(--smoke); }
+  .product-card .view{
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-line);
+    opacity:0; transform:translateY(4px); transition: all .3s var(--ease);
+  }
+  .product-card:hover .view{ opacity:1; transform:translateY(0); }
+  @media (max-width:980px){ .product-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .product-grid{ grid-template-columns:1fr; } }
+
+  /* generic image frame */
+  .frame{ position:relative; overflow:hidden; background: var(--stone); }
+  .frame img{ transition: transform 1.4s var(--ease); filter: saturate(.94) contrast(1.03); }
+  .frame:hover img{ transform: scale(1.045); }
+
+  /* ============ LIFESTYLE (parallax full bleed) ============ */
+  .lifestyle{ position:relative; height:88vh; min-height:520px; padding:0; overflow:hidden; }
+  .lifestyle .bg{ position:absolute; inset:-6% ; }
+  .lifestyle .bg img{ filter: grayscale(.1) brightness(.8) contrast(1.05); }
+  .lifestyle .scrim{ position:absolute; inset:0; background: linear-gradient(0deg, rgba(12,11,9,.7), rgba(12,11,9,0) 55%); }
+  .lifestyle .quote{
+    position:absolute; left:var(--edge); right:var(--edge); bottom: clamp(40px,7vw,90px); z-index:2;
+  }
+  .lifestyle .quote p{
+    font-family:var(--serif-italic); font-style:italic; font-weight:500; color:var(--white);
+    font-size: clamp(26px,4.2vw,46px); max-width:16ch; line-height:1.28;
+  }
+
+  /* ============ PROOF ============ */
+  .proof-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: clamp(28px,4vw,48px); }
+  .proof-card{ border-top:1px solid var(--stone); padding-top:24px; }
+  .proof-card p.q{ font-family:var(--serif-italic); font-style:italic; font-weight:500; font-size:20px; line-height:1.55; color:var(--charcoal); margin-bottom:18px; }
+  .proof-card .who{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--smoke); }
+  @media (max-width:860px){ .proof-grid{ grid-template-columns:1fr; } }
+
+  /* ============ FINAL CTA ============ */
+  .cta{ background: var(--charcoal-2); color:var(--white); text-align:center; }
+  .cta h2{ font-family:var(--serif); font-weight:400; font-size: clamp(34px,6vw,68px); max-width:14ch; margin:0 auto 18px; }
+  .cta p{ color: rgba(251,248,243,.7); max-width:42ch; margin:0 auto 40px; font-size:15.5px; }
+  .cta-actions{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .email-row{ display:flex; width:100%; max-width:420px; border-bottom:1px solid rgba(251,248,243,.4); padding-bottom:10px; }
+  .email-row input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white); font-size:15px; font-family:var(--sans);
+  }
+  .email-row input::placeholder{ color: rgba(251,248,243,.4); }
+  .email-row button{ background:none; border:none; color:var(--champagne); font-size:12px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+  .btn-line{
+    margin-top:10px; display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--white); border-bottom:1px solid var(--champagne); padding-bottom:6px;
+    transition: opacity .3s ease;
+  }
+  .btn-line:hover{ opacity:.6; }
+
+  /* ============ FOOTER ============ */
+  footer{ background: var(--ivory-2); padding: 64px var(--edge) 32px; }
+  .foot-grid{
+    display:grid; grid-template-columns: 1.4fr repeat(3,1fr); gap:40px; padding-bottom:48px; border-bottom:1px solid var(--stone);
+  }
+  .foot-grid .wordmark{ color:var(--charcoal); font-size:22px; margin-bottom:12px; }
+  .foot-grid p.tag{ color:var(--smoke); font-size:14px; max-width:28ch; }
+  .foot-col h5{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--smoke); margin-bottom:16px; }
+  .foot-col a{ display:block; font-size:14px; color:var(--charcoal); margin-bottom:11px; }
+  .foot-col a:hover{ color: var(--gold-line); }
+  @media (max-width:860px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+  .foot-bottom{
+    display:flex; justify-content:space-between; padding-top:24px; font-size:12px; color:var(--smoke); flex-wrap:wrap; gap:10px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wordmark">ILARA</div>
+  <nav class="links">
+    <a href="#collections">Collections</a>
+    <a href="#craft">Craft</a>
+    <a href="#products">Shop</a>
+    <a href="#footer">Contact</a>
+  </nav>
+</header>
+
+<!-- ARRIVAL -->
+<section class="hero" id="top">
+  <div class="hero-media catch" id="heroCatch">
+    <img src="https://images.unsplash.com/photo-1734640547704-98a4b882f1ba?q=80&w=1600&auto=format&fit=crop" alt="Close detail of a hand wearing considered gold jewellery">
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <h1 class="reveal in">Look <em>closer.</em></h1>
+    <p class="sub reveal in d1">Jewellery built on restraint — for people who'd rather be asked where they found it than told why it's special.</p>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> Enter</div>
+</section>
+
+<!-- EMOTION -->
+<section class="manifesto">
+  <div class="hairline reveal in"></div>
+  <blockquote class="reveal in">The best pieces don't ask for attention. They reward it.</blockquote>
+</section>
+
+<!-- IDENTITY -->
+<section class="identity">
+  <div class="max split">
+    <div class="frame reveal">
+      <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1600&auto=format&fit=crop" alt="A quiet studio detail from ILARA's design process">
+    </div>
+    <div class="copy">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="reveal d1">Not another jewellery brand.</h2>
+      <p class="reveal d2">ILARA isn't a house with a hundred-year story. We're a small team who got tired of choosing between pieces that looked considered and pieces we could actually afford. We work with a short list of ateliers and material partners, test everything on our own hands and ears first, and only release what earns a place in permanent rotation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="max">
+    <div class="collections-head">
+      <div>
+        <p class="eyebrow reveal">Collections</p>
+        <h2 class="reveal d1">Four ways to wear restraint.</h2>
+      </div>
+      <p class="reveal d2">Each collection holds its own mood — none of them shout. Drag to look through.</p>
+    </div>
+  </div>
+  <div class="rail reveal">
+    <div class="rail-card">
+      <div class="frame catch"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1600&auto=format&fit=crop" alt="The Line collection — minimal bands and chains"></div>
+      <h3>The Line</h3><span>Bands &amp; chains</span>
+    </div>
+    <div class="rail-card">
+      <div class="frame catch"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1600&auto=format&fit=crop" alt="The Signet collection — considered rings"></div>
+      <h3>The Signet</h3><span>Rings</span>
+    </div>
+    <div class="rail-card">
+      <div class="frame catch"><img src="https://images.unsplash.com/photo-1680968921717-4abbbe793bb3?q=80&w=1600&auto=format&fit=crop" alt="The Current collection — hoops and studs"></div>
+      <h3>The Current</h3><span>Hoops &amp; studs</span>
+    </div>
+    <div class="rail-card">
+      <div class="frame catch"><img src="https://images.unsplash.com/photo-1734640547704-98a4b882f1ba?q=80&w=1600&auto=format&fit=crop" alt="The Quiet Hour collection — evening pieces"></div>
+      <h3>The Quiet Hour</h3><span>Evening</span>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFT / MATERIALS -->
+<section class="craft" id="craft">
+  <div class="max split">
+    <div class="copy">
+      <p class="eyebrow reveal" style="color:var(--champagne)">Materials</p>
+      <h2 class="reveal d1">What's actually in it.</h2>
+      <p class="lead reveal d2">No mystery metal, no vague "gold-toned." Every listing states exactly what a piece is made of, so you know precisely what you're buying and wearing.</p>
+      <ul>
+        <li class="reveal">Sterling silver, 14k gold vermeil, and solid 14k gold — no base metal is ever labelled as something it isn't.</li>
+        <li class="reveal d1">Gold vermeil pieces carry a minimum 2.5 micron plating, above the industry standard of 2.5 microns for the "vermeil" name to apply.</li>
+        <li class="reveal d2">Stone-set pieces disclose whether stones are natural, lab-grown, or simulated — every listing states which, plainly.</li>
+        <li class="reveal d3">Every order ships with its material spec sheet, not just a gift box.</li>
+      </ul>
+    </div>
+    <div class="frame reveal">
+      <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1600&auto=format&fit=crop" alt="Macro detail of hallmark stamping on a gold ring">
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section>
+  <div class="max">
+    <p class="eyebrow reveal" style="margin-bottom:14px;">Before you order</p>
+    <div class="trust-grid">
+      <div class="item reveal"><h4>Shipping</h4><p>Insured, tracked delivery on every order, in discreet unbranded packaging.</p></div>
+      <div class="item reveal d1"><h4>Returns</h4><p>30 days to return or exchange, no restocking fee, no interrogation.</p></div>
+      <div class="item reveal d2"><h4>Hallmark</h4><p>Every piece stamped with its purity and material origin, as required by law.</p></div>
+      <div class="item reveal d3"><h4>Care</h4><p>A care card ships with every order — how to store it, clean it, and keep it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="products">
+  <div class="max">
+    <div class="products-head">
+      <p class="eyebrow reveal">Featured</p>
+      <h2 class="reveal d1">Considered pieces.</h2>
+    </div>
+    <div class="product-grid">
+      <div class="product-card reveal">
+        <div class="frame catch"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1600&auto=format&fit=crop" alt="The Signet Ring"></div>
+        <h3>The Signet Ring</h3>
+        <div class="meta"><span>14k gold vermeil</span><span>$340</span></div>
+        <a class="view" href="#">View piece →</a>
+      </div>
+      <div class="product-card reveal d1">
+        <div class="frame catch"><img src="https://images.unsplash.com/photo-1680968921717-4abbbe793bb3?q=80&w=1600&auto=format&fit=crop" alt="Current Hoops"></div>
+        <h3>Current Hoops</h3>
+        <div class="meta"><span>Sterling silver</span><span>$210</span></div>
+        <a class="view" href="#">View piece →</a>
+      </div>
+      <div class="product-card reveal d2">
+        <div class="frame catch"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1600&auto=format&fit=crop" alt="Quiet Line Necklace"></div>
+        <h3>Quiet Line Necklace</h3>
+        <div class="meta"><span>Solid 14k gold</span><span>$410</span></div>
+        <a class="view" href="#">View piece →</a>
+      </div>
+      <div class="product-card reveal d3">
+        <div class="frame catch"><img src="https://images.unsplash.com/photo-1734640547704-98a4b882f1ba?q=80&w=1600&auto=format&fit=crop" alt="Held Bracelet"></div>
+        <h3>Held Bracelet</h3>
+        <div class="meta"><span>14k gold vermeil</span><span>$260</span></div>
+        <a class="view" href="#">View piece →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE -->
+<section class="lifestyle">
+  <div class="bg" id="parallaxBg"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1600&auto=format&fit=crop" alt="A considered piece worn in an ordinary, everyday moment"></div>
+  <div class="scrim"></div>
+  <div class="quote reveal"><p>Worn on ordinary days. That's the point.</p></div>
+</section>
+
+<!-- CUSTOMER PROOF -->
+<section>
+  <div class="max">
+    <p class="eyebrow reveal" style="margin-bottom:24px;">In the wild</p>
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <p class="q">"It's the only necklace I haven't taken off since it arrived."</p>
+        <p class="who">Maren — Seattle</p>
+      </div>
+      <div class="proof-card reveal d1">
+        <p class="q">"Photos don't do the weight of it justice. It feels substantial."</p>
+        <p class="who">Priya — Austin</p>
+      </div>
+      <div class="proof-card reveal d2">
+        <p class="q">"I get asked about it constantly, and I love that I can just say I found it."</p>
+        <p class="who">Devon — Toronto</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+  <div class="max">
+    <h2 class="reveal">Come see for yourself.</h2>
+    <p class="reveal d1">New arrivals, quietly, once a month. No noise in between.</p>
+    <div class="cta-actions reveal d2">
+      <div class="email-row">
+        <input type="email" placeholder="Your email">
+        <button type="button">Notify me</button>
+      </div>
+      <a class="btn-line" href="#products">Shop the collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="foot-grid">
+    <div>
+      <div class="wordmark">ILARA</div>
+      <p class="tag">Jewellery, considered. Designed in small batches, worn without apology.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Shop</h5>
+      <a href="#collections">Collections</a>
+      <a href="#products">New arrivals</a>
+      <a href="#">Gift cards</a>
+    </div>
+    <div class="foot-col">
+      <h5>Help</h5>
+      <a href="#">Shipping &amp; returns</a>
+      <a href="#craft">Hallmark &amp; materials</a>
+      <a href="#">Size guide</a>
+    </div>
+    <div class="foot-col">
+      <h5>About</h5>
+      <a href="#">Our approach</a>
+      <a href="#">Contact</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 ILARA. All rights reserved.</span>
+    <span>Privacy &nbsp;·&nbsp; Terms</span>
+  </div>
+</footer>
+
+<script>
+  // Focus-pull reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal:not(.in)');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.18, rootMargin:'0px 0px -6% 0px' });
+  revealEls.forEach(el=>io.observe(el));
+
+  // Light-catch cursor tracking
+  document.querySelectorAll('.catch').forEach(el=>{
+    el.addEventListener('mousemove', (e)=>{
+      const r = el.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      el.style.setProperty('--mx', x + '%');
+      el.style.setProperty('--my', y + '%');
+    });
+  });
+
+  // Subtle parallax on lifestyle bg + hero media
+  const bg = document.getElementById('parallaxBg');
+  const heroMedia = document.getElementById('heroCatch');
+  let ticking = false;
+  window.addEventListener('scroll', ()=>{
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        const y = window.scrollY;
+        if(bg){
+          const rect = bg.parentElement.getBoundingClientRect();
+          if(rect.top < window.innerHeight && rect.bottom > 0){
+            bg.style.transform = `translateY(${(rect.top) * -0.08}px)`;
+          }
+        }
+        if(heroMedia && y < window.innerHeight){
+          heroMedia.style.transform = `translateY(${y * 0.12}px)`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive:true });
+
+  // Drag-to-scroll on collection rail
+  const rail = document.querySelector('.rail');
+  if(rail){
+    let isDown=false, startX, scrollLeft;
+    rail.addEventListener('mousedown', e=>{ isDown=true; startX=e.pageX; scrollLeft=rail.scrollLeft; });
+    window.addEventListener('mouseup', ()=> isDown=false);
+    rail.addEventListener('mouseleave', ()=> isDown=false);
+    rail.addEventListener('mousemove', e=>{
+      if(!isDown) return;
+      e.preventDefault();
+      rail.scrollLeft = scrollLeft - (e.pageX - startX);
+    });
+  }
+</script>
+
+</body>
+</html>
