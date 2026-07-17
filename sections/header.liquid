@@ -201,13 +201,22 @@
     display: none !important; /* Hide original chunky SVG vector lines */
   }
 
-  header-drawer details summary .icon-hamburger {
-    display: inline-block !important;
+  /* Force all default Dawn header icons and summaries to inherit the dynamic scroll color */
+.noor-header .header__icon,
+.noor-header .header__icon *,
+header-drawer > details > summary,
+header-drawer > details > summary * {
+  color: inherit !important;
+}
+
+ header-drawer details summary .icon-hamburger {
+    display: block !important;
     width: 22px !important;
-    height: 22px !important;
+    height: 35px !important;
+    color: inherit !important; /* Forces the icon to inherit the header's dynamic scroll color */
     background-color: currentColor !important;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M4 8h16M4 16h16'/%3E%3C/svg%3E") !important;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M4 8h16M4 16h16'/%3E%3C/svg%3E") !important;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M4 8h16M4 16h16'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M4 8h16M4 16h16'/%3E%3C/svg%3E") !important;
     -webkit-mask-size: contain !important;
     mask-size: contain !important;
     -webkit-mask-repeat: no-repeat !important;
@@ -215,12 +224,13 @@
   }
 
   header-drawer details summary .icon-close {
-    display: inline-block !important;
+    display: block !important;
     width: 20px !important;
-    height: 20px !important;
+    height: 35px !important;
+    color: inherit !important; /* Forces the icon to inherit the header's dynamic scroll color */
     background-color: currentColor !important;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M6 6l12 12M6 18L18 6'/%3E%3C/svg%3E") !important;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M6 6l12 12M6 18L18 6'/%3E%3C/svg%3E") !important;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M6 6l12 12M6 18L18 6'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M6 6l12 12M6 18L18 6'/%3E%3C/svg%3E") !important;
     -webkit-mask-size: contain !important;
     mask-size: contain !important;
     -webkit-mask-repeat: no-repeat !important;
