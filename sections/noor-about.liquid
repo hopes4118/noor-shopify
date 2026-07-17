@@ -1,0 +1,349 @@
+<section
+  id="noor-about-{{ section.id }}"
+  class="noor-about noor-about--layout-{{ section.settings.layout_direction }}"
+  style="
+    --noor-about-bg: {{ section.settings.background_color }};
+    --noor-about-text-color: {{ section.settings.text_color }};
+    --noor-about-eyebrow-color: {{ section.settings.eyebrow_color }};
+    {%- if section.settings.use_original_fonts -%}
+      --noor-font-serif: 'Italiana', serif;
+      --noor-font-sans: 'Jost', sans-serif;
+    {%- else -%}
+      --noor-font-serif: var(--font-heading-family);
+      --noor-font-sans: var(--font-body-family);
+    {%- endif -%}
+  "
+>
+  <div class="noor-about__container">
+    <div class="noor-about__grid">
+      <!-- Image Column -->
+      <div class="noor-about__image-col">
+        <div class="noor-about__frame noor-about__reveal">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 1500
+              | image_tag:
+                width: section.settings.image.width,
+                height: section.settings.image.height,
+                class: 'noor-about__img',
+                sizes: '(min-width: 860px) 50vw, 100vw',
+                widths: '400, 600, 800, 1000, 1200, 1500',
+                alt: section.settings.image.alt | default: section.settings.heading
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg noor-about__img' }}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div class="noor-about__content-col">
+        <div class="noor-about__content">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="noor-about__eyebrow noor-about__reveal">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          
+          {%- if section.settings.heading != blank -%}
+            <h2 class="noor-about__heading noor-about__reveal noor-about__reveal--d1">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+          
+          {%- if section.settings.text != blank -%}
+            <div class="noor-about__text noor-about__reveal noor-about__reveal--d2">
+              <p>{{ section.settings.text | escape | newline_to_br }}</p>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.noor-about {
+  --noor-about-gold: #A3813E;
+  --noor-about-charcoal: #24211B;
+  --noor-about-ivory-dark: #F1E9DC;
+  --noor-about-ease: cubic-bezier(.16, 1, .3, 1);
+
+  background: var(--noor-about-bg, var(--noor-about-ivory-dark));
+  color: var(--noor-about-text-color, var(--noor-about-charcoal));
+  padding: clamp(80px, 12vw, 160px) clamp(24px, 6vw, 96px);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.noor-about__container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.noor-about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+
+.noor-about__image-col {
+  width: 100%;
+}
+
+.noor-about__frame {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #E2D9C7;
+}
+
+.noor-about__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.94) contrast(1.03);
+  transition: transform 1.4s var(--noor-about-ease);
+}
+
+.noor-about__frame:hover .noor-about__img {
+  transform: scale(1.045);
+}
+
+.noor-about__content-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.noor-about__content {
+  max-width: 520px;
+}
+
+.noor-about__eyebrow {
+  margin: 0 0 14px 0;
+  font-family: var(--noor-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--noor-about-eyebrow-color, var(--noor-about-gold));
+}
+
+.noor-about__heading {
+  margin: 0 0 24px 0;
+  font-family: var(--noor-font-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 50px);
+  line-height: 1.12;
+  color: currentColor;
+  max-width: 14ch;
+}
+
+.noor-about__text {
+  font-family: var(--noor-font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: currentColor;
+  opacity: 0.95;
+}
+
+.noor-about__text p {
+  margin: 0;
+}
+
+/* Layout Variations */
+.noor-about--layout-image_right .noor-about__grid {
+  grid-template-areas: "content image";
+}
+.noor-about--layout-image_right .noor-about__image-col {
+  grid-area: image;
+}
+.noor-about--layout-image_right .noor-about__content-col {
+  grid-area: content;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 860px) {
+  .noor-about__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .noor-about--layout-image_right .noor-about__grid {
+    grid-template-areas: unset;
+  }
+  .noor-about--layout-image_right .noor-about__image-col {
+    grid-area: unset;
+  }
+  .noor-about--layout-image_right .noor-about__content-col {
+    grid-area: unset;
+  }
+  .noor-about__content {
+    max-width: 100%;
+  }
+}
+
+/* Scroll reveal animations with standard visibility fallback */
+.noor-about__reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noor-about__reveal {
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+{% endstylesheet %}
+
+<script>
+  (function() {
+    const initAbout = () => {
+      const container = document.getElementById('noor-about-{{ section.id }}');
+      if (!container) return;
+
+      const reveals = container.querySelectorAll('.noor-about__reveal');
+      
+      // Initialize layout hidden states safely
+      reveals.forEach(el => {
+        el.style.opacity = '0';
+        el.style.filter = 'blur(10px)';
+        el.style.transform = 'translateY(28px) scale(1.015)';
+        el.style.transition = 'opacity 1.15s cubic-bezier(.16, 1, .3, 1), filter 1.15s cubic-bezier(.16, 1, .3, 1), transform 1.15s cubic-bezier(.16, 1, .3, 1)';
+        el.style.willChange = 'opacity, filter, transform';
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            target.style.opacity = '1';
+            target.style.filter = 'blur(0)';
+            target.style.transform = 'translateY(0) scale(1)';
+            io.unobserve(target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+      reveals.forEach(el => io.observe(el));
+    };
+
+    // Initialize on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAbout);
+    } else {
+      initAbout();
+    }
+
+    // Shopify customizer event integration
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        const container = document.getElementById('noor-about-{{ section.id }}');
+        if (container) {
+          container.querySelectorAll('.noor-about__reveal').forEach(el => {
+            el.style.opacity = '1';
+            el.style.filter = 'blur(0)';
+            el.style.transform = 'translateY(0) scale(1)';
+          });
+        }
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Noor About Identity",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image Column"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "About section image",
+      "info": "Best displayed with vertical 4:5 aspect ratio images."
+    },
+    {
+      "type": "select",
+      "id": "layout_direction",
+      "label": "Image Placement",
+      "options": [
+        {
+          "value": "image_left",
+          "label": "Left hand column"
+        },
+        {
+          "value": "image_right",
+          "label": "Right hand column"
+        }
+      ],
+      "default": "image_left"
+    },
+    {
+      "type": "header",
+      "content": "Aesthetic Copy Settings"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow tag text",
+      "default": "About"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Not another jewellery brand."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Narrative body text",
+      "default": "NOOR isn't a house with a hundred-year story. We're a small team who got tired of choosing between pieces that looked considered and pieces we could actually afford. We work with a short list of ateliers and material partners, test everything on our own hands and ears first, and only release what earns a place in permanent rotation."
+    },
+    {
+      "type": "header",
+      "content": "Color & Typography Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_original_fonts",
+      "label": "Use original luxury font stack",
+      "default": true,
+      "info": "Applies Italiana and Jost font styling."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F1E9DC"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#24211B"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#A3813E"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noor About Identity"
+    }
+  ]
+}
+{% endschema %}

@@ -16,45 +16,81 @@
   endif
 -%}
 
+{%- if section.settings.use_original_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+{%- endif -%}
+
 <section
+  id="noor-hero-{{ section.id }}"
   class="noor-hero noor-hero--desktop-height-{{ section.settings.desktop_height }} noor-hero--mobile-height-{{ section.settings.mobile_height }} noor-hero--content-{{ section.settings.content_position }} noor-hero--text-{{ section.settings.text_color_scheme }}"
-  style="--noor-hero-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --noor-hero-content-width: {{ section.settings.content_max_width }}px;"
->
-  <div class="noor-hero__media">
-    {%- if hero_image != blank -%}
-      <picture>
-        {%- if section.settings.mobile_image != blank -%}
-          <source
-            media="(max-width: 749px)"
-            srcset="{{ section.settings.mobile_image | image_url: width: 750 }} 750w, {{ section.settings.mobile_image | image_url: width: 1100 }} 1100w, {{ section.settings.mobile_image | image_url: width: 1500 }} 1500w"
-            sizes="100vw"
-          >
-        {%- endif -%}
-        {{
-          hero_image
-          | image_url: width: 3000
-          | image_tag:
-            width: hero_image.width,
-            height: hero_image.height,
-            class: 'noor-hero__image',
-            sizes: '100vw',
-            widths: '750, 1100, 1500, 2000, 3000',
-            loading: image_loading,
-            fetchpriority: fetch_priority,
-            alt: hero_alt
-        }}
-      </picture>
+  style="
+    --noor-hero-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; 
+    --noor-hero-content-width: {{ section.settings.content_max_width }}px;
+    {%- if section.settings.use_original_fonts -%}
+      --noor-font-serif: 'Italiana', serif;
+      --noor-font-serif-italic: 'Cormorant Garamond', serif;
+      --noor-font-sans: 'Jost', sans-serif;
+    {%- else -%}
+      --noor-font-serif: var(--font-heading-family);
+      --noor-font-serif-italic: var(--font-heading-family);
+      --noor-font-sans: var(--font-body-family);
     {%- endif -%}
+  "
+>
+  {%- if section.settings.show_header -%}
+    <header class="noor-hero__header">
+      {% comment %} <div class="noor-hero__wordmark">{{ section.settings.header_logo | default: shop.name }}</div> {% endcomment %}
+      {%- if section.settings.header_menu != blank -%}
+        <nav class="noor-hero__nav" aria-label="{{ 'general.accessibility.main_navigation' | t | default: 'Main Navigation' }}">
+          {%- for link in section.settings.header_menu.links -%}
+            <a href="{{ link.url }}" class="noor-hero__nav-link">{{ link.title }}</a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </header>
+  {%- endif -%}
+
+  <div class="noor-hero__media-wrapper">
+    <div class="noor-hero__media{% if section.settings.enable_light_catch %} catch{% endif %}{% if section.settings.enable_parallax %} noor-hero__media--parallax{% endif %}">
+      {%- if hero_image != blank -%}
+        <picture>
+          {%- if section.settings.mobile_image != blank -%}
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ section.settings.mobile_image | image_url: width: 750 }} 750w, {{ section.settings.mobile_image | image_url: width: 1100 }} 1100w, {{ section.settings.mobile_image | image_url: width: 1500 }} 1500w"
+              sizes="100vw"
+            >
+          {%- endif -%}
+          {{
+            hero_image
+            | image_url: width: 3000
+            | image_tag:
+              width: hero_image.width,
+              height: hero_image.height,
+              class: 'noor-hero__image',
+              sizes: '100vw',
+              widths: '750, 1100, 1500, 2000, 3000',
+              loading: image_loading,
+              fetchpriority: fetch_priority,
+              alt: hero_alt
+          }}
+        </picture>
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg noor-hero__image' }}
+      {%- endif -%}
+    </div>
+    <div class="noor-hero__overlay"></div>
   </div>
-  <div class="noor-hero__overlay"></div>
 
   <div class="noor-hero__content">
     <div class="noor-hero__content-inner">
       {%- if section.settings.eyebrow != blank -%}
-        <p class="noor-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <p class="noor-hero__eyebrow noor-hero__reveal">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
 
-      <h1 class="noor-hero__heading">
+      <h1 class="noor-hero__heading noor-hero__reveal noor-hero__reveal--d1">
         {{ section.settings.heading | escape }}
         {%- if section.settings.heading_accent != blank -%}
           <em>{{ section.settings.heading_accent | escape }}</em>
@@ -62,13 +98,15 @@
       </h1>
 
       {%- if section.settings.description != blank -%}
-        <p class="noor-hero__description">{{ section.settings.description | escape | newline_to_br }}</p>
+        <p class="noor-hero__description noor-hero__reveal noor-hero__reveal--d2">{{ section.settings.description | escape | newline_to_br }}</p>
       {%- endif -%}
 
       {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-        <a class="noor-hero__button" href="{{ section.settings.button_link }}">
-          {{ section.settings.button_label | escape }}
-        </a>
+        <div class="noor-hero__reveal noor-hero__reveal--d3">
+          <a class="noor-hero__button" href="{{ section.settings.button_link }}">
+            {{ section.settings.button_label | escape }}
+          </a>
+        </div>
       {%- endif -%}
     </div>
   </div>
@@ -83,11 +121,13 @@
 
 {% stylesheet %}
 .noor-hero {
-  --noor-hero-edge: clamp(200px, 12vw, 142px);
-  --noor-hero-ivory: #fbf8f3;
-  --noor-hero-charcoal: #24211b;
-  --noor-hero-near-black: #0c0b09;
-  --noor-hero-champagne: #c9a96a;
+  --noor-hero-edge: clamp(24px, 6vw, 96px);
+  --noor-hero-ivory: #FBF8F3;
+  --noor-hero-charcoal: #24211B;
+  --noor-hero-near-black: #0C0B09;
+  --noor-hero-champagne: #C9A96A;
+  --noor-hero-ease: cubic-bezier(.16, 1, .3, 1);
+
   position: relative;
   isolation: isolate;
   display: flex;
@@ -99,15 +139,84 @@
   color: var(--noor-hero-ivory);
 }
 
-.noor-hero__media,
+/* Transparent Overlay Header */
+.noor-hero__header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px var(--noor-hero-edge);
+  pointer-events: auto;
+}
+
+/* Strengthen the elegant top-and-bottom scrim behind the header & text content */
 .noor-hero__overlay {
+  background: linear-gradient(
+    180deg, 
+    rgba(12, 11, 9, 0.65) 0%,     /* Strengthened top dark wash for header readability */
+    rgba(12, 11, 9, 0.22) 35%,    /* Keeps the center illuminated for the macro ring detail */
+    rgba(12, 11, 9, 0.9) 100%     /* Deep dark bottom gradient to anchor the text content */
+  ) !important;
+}
+
+/* Subdue the background campaign image brightness slightly further */
+.noor-hero__image {
+  filter: grayscale(0.12) contrast(1.05) brightness(0.70) !important;
+}
+
+.noor-hero__wordmark {
+  font-family: var(--noor-font-serif);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: .06em;
+  color: var(--noor-hero-ivory);
+}
+
+.noor-hero__nav {
+  display: flex;
+  gap: clamp(18px, 3vw, 40px);
+}
+
+.noor-hero__nav-link {
+  font-family: var(--noor-font-sans);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--noor-hero-ivory);
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.noor-hero__nav-link:hover {
+  opacity: 0.75;
+}
+
+@media (max-width: 720px) {
+  .noor-hero__nav {
+    display: none;
+  }
+}
+
+/* Media Controls */
+.noor-hero__media-wrapper {
   position: absolute;
   inset: 0;
+  z-index: -1;
+  overflow: hidden;
 }
 
 .noor-hero__media {
-  z-index: -2;
-  filter: grayscale(0.15) contrast(1.05) brightness(0.45);
+  position: absolute;
+  inset: -10% -5%;
+  width: 110%;
+  height: 120%;
+  filter: grayscale(0.15) contrast(1.05) brightness(0.68);
+  will-change: transform;
 }
 
 .noor-hero__media picture,
@@ -119,41 +228,64 @@
 
 .noor-hero__image {
   object-fit: cover;
-    object-position: center 42%;
-    transform: scale(1.06);
+  object-position: center center;
+  transform: scale(1.06);
 }
 
 .noor-hero__overlay {
-  z-index: -1;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
   opacity: var(--noor-hero-overlay-opacity);
   background: linear-gradient(180deg, rgba(12, 11, 9, 0.35) 0%, rgba(12, 11, 9, 0.15) 35%, rgba(12, 11, 9, 0.85) 100%);
 }
 
+/* Light-catch specular cursor effect */
+.noor-hero__media.catch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(260px 260px at var(--mx, 50%) var(--my, 30%),
+    rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 65%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.45s var(--noor-hero-ease);
+  z-index: 3;
+}
+
+.noor-hero__media.catch:hover::after {
+  opacity: 1;
+}
+
+/* Content Container & Fluid responsive gaps */
 .noor-hero__content {
   display: flex;
   width: 100%;
-  padding: 0 var(--noor-hero-edge) clamp(195px, 28vw, 300px);
-  flex-direction: column;
-  gap: 22px;
+  padding: 0 var(--noor-hero-edge) clamp(56px, 9vw, 110px);
+  z-index: 2;
 }
 
 .noor-hero--desktop-height-large {
-  min-height: clamp(40rem, 78svh, 56rem);
+  min-height: clamp(550px, 80vh, 900px);
 }
 
 .noor-hero__content-inner {
   width: min(100%, var(--noor-hero-content-width));
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: clamp(16px, 4vw, 24px); /* Fluid gap prevents elements from clashing on short viewport heights */
 }
 
+/* Elements */
 .noor-hero__eyebrow {
   margin: 0;
   color: var(--noor-hero-champagne);
-  font: 600 1.1rem / 1.2 var(--font-body-family);
-  letter-spacing: 0.2em;
+  font-family: var(--noor-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
@@ -161,70 +293,79 @@
   max-width: 16ch;
   margin: 0;
   color: currentColor;
-  font-family: var(--font-heading-family);
-  font-style: var(--font-heading-style);
-  font-weight: var(--font-heading-weight);
-  font-size: clamp(58px, 10.8vw, 142px);
+  font-family: var(--noor-font-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(42px, 10vw, 132px); /* Adjusted clamp minimum from 52px to 42px for perfect mobile scaling */
   line-height: 0.98;
   letter-spacing: -0.01em;
 }
 
 .noor-hero__heading em {
+  font-family: var(--noor-font-serif-italic);
   color: var(--noor-hero-champagne);
   font-style: italic;
+  font-weight: 500;
 }
 
 .noor-hero__description {
-  max-width: 49ch;
+  max-width: 38ch;
   margin: 0;
   color: rgba(255, 253, 249, 0.78);
+  font-family: var(--noor-font-sans);
   font-size: clamp(15px, 1.6vw, 18px);
-  line-height: 1.6;
+  line-height: 1.62 !important;
+  font-weight: 300 !important; /* Muted weights */
+  letter-spacing: 0.02em !important;
 }
 
 .noor-hero__button {
-  display: inline-flex;
-  min-height: 4.4rem;
+  display: inline-block;
   margin-top: 10px;
-  align-items: center;
-  border-bottom: 0.1rem solid currentColor;
-  color: currentColor;
-  font: 600 1.2rem / 1.2 var(--font-body-family);
-  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--noor-hero-champagne);
+  padding-bottom: 6px;
+  color: var(--noor-hero-ivory);
+  font-family: var(--noor-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: color 180ms ease, border-color 180ms ease;
+  transition: opacity 0.3s var(--noor-hero-ease);
 }
 
 .noor-hero__button:hover {
-  color: var(--noor-hero-champagne);
+  opacity: 0.6;
 }
 
 .noor-hero__button:focus-visible {
-  outline: 0.2rem solid currentColor;
-  outline-offset: 0.5rem;
+  outline: 2px solid var(--noor-hero-champagne);
+  outline-offset: 4px;
 }
 
+/* Scroll Cue Position calculations */
 .noor-hero__scroll-cue {
   position: absolute;
   bottom: 28px;
-  left: clamp(24px, 6vw, 96px);
+  left: var(--noor-hero-edge);
   display: flex;
-  gap: 1rem;
+  gap: 12px;
   align-items: center;
   color: rgba(255, 253, 249, 0.65);
-  font: 500 1.1rem / 1.2 var(--font-body-family);
+  font-family: var(--noor-font-sans);
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  z-index: 2;
 }
 
 .noor-hero__scroll-line {
   position: relative;
   display: block;
-  width: 0.1rem;
-  height: 3.4rem;
+  width: 1px;
+  height: 34px;
   overflow: hidden;
-  background: rgba(251, 248, 243, 0.42);
+  background: rgba(255, 253, 249, 0.4);
 }
 
 .noor-hero__scroll-line::after {
@@ -235,9 +376,46 @@
   height: 100%;
   background: var(--noor-hero-champagne);
   content: '';
-  animation: noor-hero-scroll-line 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: noor-hero-dropline 2.4s var(--noor-hero-ease) infinite;
 }
 
+@keyframes noor-hero-dropline {
+  0% {
+    top: -100%;
+  }
+  60%, 100% {
+    top: 100%;
+  }
+}
+
+/* Animation Reveal Classes */
+.noor-hero__reveal {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(28px) scale(1.015);
+  transition: opacity 1.15s var(--noor-hero-ease), filter 1.15s var(--noor-hero-ease), transform 1.15s var(--noor-hero-ease);
+  will-change: opacity, filter, transform;
+}
+
+.noor-hero__reveal.in {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.noor-hero__reveal--d1 {
+  transition-delay: 0.08s;
+}
+
+.noor-hero__reveal--d2 {
+  transition-delay: 0.16s;
+}
+
+.noor-hero__reveal--d3 {
+  transition-delay: 0.24s;
+}
+
+/* Position Variations */
 .noor-hero--content-centre_left {
   align-items: center;
 }
@@ -248,9 +426,6 @@
 
 .noor-hero--content-bottom_centre .noor-hero__content-inner {
   text-align: center;
-}
-
-.noor-hero--content-bottom_centre .noor-hero__content {
   align-items: center;
 }
 
@@ -259,6 +434,7 @@
   margin-left: auto;
 }
 
+/* Color Variations */
 .noor-hero--text-dark {
   color: var(--noor-hero-charcoal);
 }
@@ -272,20 +448,15 @@
   background: rgba(36, 33, 27, 0.42);
 }
 
-@keyframes noor-hero-scroll-line {
-  0% {
-    top: -100%;
-  }
-
-  60%,
-  100% {
-    top: 100%;
-  }
-}
-
+/* Mobile Layout Safe Zones overrides */
 @media screen and (max-width: 749px) {
+  .noor-hero__content {
+    /* Safe padded buffer prevents any multiline text blocks from overlapping the absolute positioned scroll cue */
+    padding-bottom: clamp(120px, 16vw, 160px) !important; 
+  }
+
   .noor-hero--mobile-height-large {
-    min-height: clamp(40rem, 78svh, 56rem);
+    min-height: clamp(450px, 70vh, 750px);
   }
 
   .noor-hero--mobile-height-full_screen {
@@ -294,15 +465,86 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .noor-hero__reveal {
+    transition: opacity 0.5s ease;
+    filter: none;
+    transform: none;
+  }
   .noor-hero__scroll-line::after {
     animation: none;
   }
-
-  .noor-hero__button {
-    transition: none;
-  }
 }
 {% endstylesheet %}
+
+<script>
+  (function() {
+    const initHeroAnimation = () => {
+      const hero = document.getElementById('noor-hero-{{ section.id }}');
+      if (!hero) return;
+
+      // Reveal Handler
+      const reveals = hero.querySelectorAll('.noor-hero__reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      reveals.forEach(el => io.observe(el));
+
+      // Light Catch Effect
+      const lightCatch = hero.querySelector('.noor-hero__media.catch');
+      if (lightCatch) {
+        lightCatch.addEventListener('mousemove', (e) => {
+          const rect = lightCatch.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          lightCatch.style.setProperty('--mx', `${x}%`);
+          lightCatch.style.setProperty('--my', `${y}%`);
+        });
+      }
+
+      // Parallax Handler
+      const parallaxMedia = hero.querySelector('.noor-hero__media--parallax');
+      if (parallaxMedia) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const rect = hero.getBoundingClientRect();
+              if (rect.top < window.innerHeight && rect.bottom > 0) {
+                const scrolled = window.scrollY;
+                parallaxMedia.style.transform = `translateY(${scrolled * 0.12}px)`;
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    };
+
+    // Standard run
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHeroAnimation);
+    } else {
+      initHeroAnimation();
+    }
+
+    // Theme Customizer events
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        initHeroAnimation();
+        const hero = document.getElementById('noor-hero-{{ section.id }}');
+        if (hero) {
+          hero.querySelectorAll('.noor-hero__reveal').forEach(el => el.classList.add('in'));
+        }
+      }
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -312,78 +554,123 @@
   "settings": [
     {
       "type": "header",
-      "content": "Media"
+      "content": "Original Aesthetics"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_original_fonts",
+      "label": "Load ILARA signature typography",
+      "default": true,
+      "info": "Imports Italiana, Cormorant Garamond, and Jost dynamically."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_light_catch",
+      "label": "Enable cursor light-catch specular shine",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "Enable subtle background scroll parallax",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Transparent Navigation Overlay"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Enable inline transparent header",
+      "default": true,
+      "info": "Overlays navigation choices directly on the hero block."
+    },
+    {
+      "type": "text",
+      "id": "header_logo",
+      "label": "Brand logo / Wordmark text",
+      "default": "ILARA"
+    },
+    {
+      "type": "link_list",
+      "id": "header_menu",
+      "label": "Navigation menu list"
+    },
+    {
+      "type": "header",
+      "content": "Media Asset Settings"
     },
     {
       "type": "image_picker",
       "id": "desktop_image",
-      "label": "Desktop image"
+      "label": "Desktop campaign image"
     },
     {
       "type": "image_picker",
       "id": "mobile_image",
-      "label": "Mobile image",
-      "info": "Optional. Uses the desktop image when left blank."
+      "label": "Mobile campaign image (optional)"
     },
     {
       "type": "text",
       "id": "image_description",
-      "label": "Image description",
-      "info": "Used only when the selected image has no alt text."
+      "label": "Image description (fallback alt tag)"
     },
     {
       "type": "header",
-      "content": "Content"
+      "content": "Hero Content"
     },
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow"
+      "label": "Eyebrow tag text",
+      "default": "INTRODUCING"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "Headline core text",
       "default": "Look"
     },
     {
       "type": "text",
       "id": "heading_accent",
-      "label": "Heading accent",
+      "label": "Italic headline text",
       "default": "closer."
     },
     {
       "type": "textarea",
       "id": "description",
-      "label": "Description",
+      "label": "Body description copy",
       "default": "Jewellery built on restraint — for people who'd rather be asked where they found it than told why it's special."
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label"
+      "label": "CTA Link label",
+      "default": "Explore the collection"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
+      "label": "CTA Link redirection URL"
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Layout Controls"
     },
     {
       "type": "select",
       "id": "desktop_height",
-      "label": "Desktop height",
+      "label": "Desktop section footprint height",
       "options": [
         {
           "value": "large",
-          "label": "Large"
+          "label": "Viewport bounds (Large)"
         },
         {
           "value": "full_screen",
-          "label": "Full screen"
+          "label": "Full Screen (100svh)"
         }
       ],
       "default": "full_screen"
@@ -391,15 +678,15 @@
     {
       "type": "select",
       "id": "mobile_height",
-      "label": "Mobile height",
+      "label": "Mobile section footprint height",
       "options": [
         {
           "value": "large",
-          "label": "Large"
+          "label": "Viewport bounds (Large)"
         },
         {
           "value": "full_screen",
-          "label": "Full screen"
+          "label": "Full Screen (100svh)"
         }
       ],
       "default": "full_screen"
@@ -407,19 +694,19 @@
     {
       "type": "select",
       "id": "content_position",
-      "label": "Content position",
+      "label": "Card text positioning",
       "options": [
         {
           "value": "bottom_left",
-          "label": "Bottom left"
+          "label": "Bottom left alignment"
         },
         {
           "value": "centre_left",
-          "label": "Centre left"
+          "label": "Middle left alignment"
         },
         {
           "value": "bottom_centre",
-          "label": "Bottom centre"
+          "label": "Centered bottom alignment"
         }
       ],
       "default": "bottom_left"
@@ -427,23 +714,22 @@
     {
       "type": "select",
       "id": "text_color_scheme",
-      "label": "Text color scheme",
+      "label": "Color rendering format",
       "options": [
         {
           "value": "auto",
-          "label": "Auto"
+          "label": "Auto-tinting light overlay"
         },
         {
           "value": "light",
-          "label": "Light"
+          "label": "Enforced light scheme"
         },
         {
           "value": "dark",
-          "label": "Dark"
+          "label": "Enforced dark charcoal text"
         }
       ],
-      "default": "auto",
-      "info": "Auto uses light text for image-based hero campaigns."
+      "default": "auto"
     },
     {
       "type": "range",
@@ -452,7 +738,7 @@
       "max": 840,
       "step": 20,
       "unit": "px",
-      "label": "Maximum content width",
+      "label": "Headline column content container width limits",
       "default": 840
     },
     {
@@ -462,23 +748,23 @@
       "max": 100,
       "step": 5,
       "unit": "%",
-      "label": "Overlay strength",
+      "label": "Gradient scrim cover strength",
       "default": 100
     },
     {
       "type": "header",
-      "content": "Scroll cue"
+      "content": "Interactive Scroll Cue Indicator"
     },
     {
       "type": "checkbox",
       "id": "show_scroll_cue",
-      "label": "Show scroll cue",
+      "label": "Display scroll prompt element",
       "default": true
     },
     {
       "type": "text",
       "id": "scroll_cue_label",
-      "label": "Scroll cue label",
+      "label": "Scroll prompt callout",
       "default": "Enter"
     }
   ],

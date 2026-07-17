@@ -1,0 +1,525 @@
+{%- if section.settings.use_original_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<section
+  id="noor-contact-{{ section.id }}"
+  class="noor-contact"
+  style="
+    --noor-contact-bg: {{ section.settings.background_color }};
+    --noor-contact-text-color: {{ section.settings.text_color }};
+    --noor-contact-accent-color: {{ section.settings.accent_color }};
+    {%- if section.settings.use_original_fonts -%}
+      --noor-font-serif: 'Italiana', serif;
+      --noor-font-sans: 'Jost', sans-serif;
+    {%- else -%}
+      --noor-font-serif: var(--font-heading-family);
+      --noor-font-sans: var(--font-body-family);
+    {%- endif -%}
+  "
+>
+  <div class="noor-contact__container">
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="noor-contact__badge noor-contact__reveal">{{ section.settings.eyebrow | escape }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="noor-contact__title noor-contact__reveal noor-contact__reveal--d1">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.text != blank -%}
+      <p class="noor-contact__intro noor-contact__reveal noor-contact__reveal--d2">
+        {{ section.settings.text | escape | newline_to_br }}
+      </p>
+    {%- endif -%}
+
+    <div class="noor-contact__grid">
+      <!-- Info Cards (Left Column) -->
+      <div class="noor-contact__info">
+        {%- if section.settings.email_title != blank or section.settings.email_text != blank -%}
+          <div class="noor-contact__card noor-contact__reveal">
+            <h3>{{ section.settings.email_title | escape }}</h3>
+            <p>{{ section.settings.email_text | newline_to_br }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.phone_title != blank or section.settings.phone_text != blank -%}
+          <div class="noor-contact__card noor-contact__reveal noor-contact__reveal--d1">
+            <h3>{{ section.settings.phone_title | escape }}</h3>
+            <p>{{ section.settings.phone_text | newline_to_br }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Contact Form Box (Right Column) -->
+      <div class="noor-contact__form-box noor-contact__reveal noor-contact__reveal--d1">
+        {%- form 'contact', id: 'ContactForm', class: 'noor-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <h3 class="noor-contact__success-msg" role="status" tabindex="-1" autofocus>
+              {{ 'templates.contact.form.post_success' | t | default: 'Message sent successfully. Our specialists will reach out shortly.' }}
+            </h3>
+          {%- elsif form.errors -%}
+            <div class="noor-contact__errors">
+              <p class="form__message" role="alert" tabindex="-1" autofocus>
+                {{ 'templates.contact.form.error_heading' | t | default: 'Please adjust the highlighted fields:' }}
+              </p>
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field == 'form' -%}
+                      {{ form.errors.messages[field] }}
+                    {%- else -%}
+                      <a href="#ContactForm-{{ field }}">
+                        {{ form.errors.translated_fields[field] | capitalize }}
+                        {{ form.errors.messages[field] }}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="noor-contact__form-row">
+            <input
+              type="text"
+              name="contact[name]"
+              id="ContactForm-name"
+              class="noor-contact__input"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              placeholder="Full Name"
+              required
+            >
+            <input
+              type="email"
+              name="contact[email]"
+              id="ContactForm-email"
+              class="noor-contact__input"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              placeholder="Email Address"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+            >
+          </div>
+
+          <div class="noor-contact__form-row">
+            <input
+              type="tel"
+              name="contact[phone]"
+              id="ContactForm-phone"
+              class="noor-contact__input"
+              pattern="[0-9\-]*"
+              value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+              placeholder="Phone Number"
+            >
+            <input
+              type="text"
+              name="contact[subject]"
+              id="ContactForm-subject"
+              class="noor-contact__input"
+              placeholder="Subject"
+            >
+          </div>
+
+          <textarea
+            rows="10"
+            name="contact[body]"
+            id="ContactForm-body"
+            class="noor-contact__textarea"
+            placeholder="How may we assist you?"
+            required
+          >{%- if form.body -%}{{ form.body }}{%- endif -%}</textarea>
+
+          <button type="submit" class="noor-contact__submit">
+            SEND MESSAGE
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.noor-contact {
+  --noor-contact-ease: cubic-bezier(.16, 1, .3, 1);
+  --noor-contact-gold: #B49A7A;
+  --noor-contact-charcoal: #2F2F2F;
+  --noor-contact-ivory: #FBF8F3;
+
+  background: var(--noor-contact-bg, var(--noor-contact-ivory));
+  color: var(--noor-contact-text-color, var(--noor-contact-charcoal));
+  padding: 110px clamp(24px, 6vw, 96px);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Subtle background accent glow matching template */
+.noor-contact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(180, 154, 122, 0.08), transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.noor-contact__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.noor-contact__badge {
+  display: inline-block;
+  font-family: var(--noor-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--noor-contact-accent-color, var(--noor-contact-gold));
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.noor-contact__title {
+  font-family: var(--noor-font-serif);
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 400;
+  color: currentColor;
+  margin: 0 0 25px 0;
+}
+
+.noor-contact__intro {
+  font-family: var(--noor-font-sans);
+  font-size: 17px;
+  line-height: 1.9;
+  color: currentColor;
+  opacity: 0.8;
+  max-width: 780px;
+  margin: 0 auto 60px;
+}
+
+/* Split Columns */
+.noor-contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 35px;
+  align-items: stretch;
+}
+
+.noor-contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.noor-contact__card {
+  background: transparent;
+  border: 1px solid rgba(180, 154, 122, 0.15);
+  padding: 35px 30px;
+  text-align: left;
+  transition: transform 0.4s var(--noor-contact-ease), box-shadow 0.4s var(--noor-contact-ease), border-color 0.4s var(--noor-contact-ease);
+  flex: 1; /* Automatically distributes heights equally */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.noor-contact__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+  border-color: var(--noor-contact-accent-color, var(--noor-contact-gold));
+}
+
+.noor-contact__card h3 {
+  font-family: var(--noor-font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 12px 0;
+  color: currentColor;
+}
+
+.noor-contact__card p {
+  font-family: var(--noor-font-sans);
+  font-size: 15px;
+  line-height: 1.8;
+  color: currentColor;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* Form block */
+.noor-contact__form-box {
+  background: transparent;
+  border: 1px solid rgba(180, 154, 122, 0.15);
+  padding: 35px;
+  text-align: left;
+}
+
+.noor-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.noor-contact__form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.noor-contact__input,
+.noor-contact__textarea {
+  width: 100%;
+  border: 1px solid #D9D1C9;
+  background: transparent;
+  color: currentColor;
+  padding: 16px;
+  font-family: var(--noor-font-sans);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s var(--noor-contact-ease);
+}
+
+.noor-contact__textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.noor-contact__input:focus,
+.noor-contact__textarea:focus {
+  border-color: var(--noor-contact-accent-color, var(--noor-contact-gold));
+}
+
+.noor-contact__submit {
+  height: 54px;
+  border: none;
+  background: var(--noor-contact-accent-color, var(--noor-contact-gold));
+  color: #FFFFFF;
+  font-family: var(--noor-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: opacity 0.3s var(--noor-contact-ease);
+}
+
+.noor-contact__submit:hover {
+  opacity: 0.85;
+}
+
+.noor-contact__success-msg {
+  font-family: var(--noor-font-sans);
+  font-size: 15px;
+  color: #28a745;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.noor-contact__errors {
+  color: #dc3545;
+  font-family: var(--noor-font-sans);
+  font-size: 14px;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.noor-contact__errors ul {
+  padding-left: 20px;
+}
+
+/* Responsive breakdowns */
+@media (max-width: 900px) {
+  .noor-contact__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .noor-contact__form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .noor-contact__card {
+    padding: 28px 22px;
+  }
+  .noor-contact__form-box {
+    padding: 22px;
+  }
+}
+
+/* Transition reveal states */
+.noor-contact__reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noor-contact__reveal {
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+{% endstylesheet %}
+
+<script>
+  (function() {
+    const initContact = () => {
+      const container = document.getElementById('noor-contact-{{ section.id }}');
+      if (!container) return;
+
+      const reveals = container.querySelectorAll('.noor-contact__reveal');
+      
+      // Initialize transitions states safely
+      reveals.forEach(el => {
+        el.style.opacity = '0';
+        el.style.filter = 'blur(10px)';
+        el.style.transform = 'translateY(28px) scale(1.015)';
+        el.style.transition = 'opacity 1.15s cubic-bezier(.16, 1, .3, 1), filter 1.15s cubic-bezier(.16, 1, .3, 1), transform 1.15s cubic-bezier(.16, 1, .3, 1)';
+        el.style.willChange = 'opacity, filter, transform';
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            target.style.opacity = '1';
+            target.style.filter = 'blur(0)';
+            target.style.transform = 'translateY(0) scale(1)';
+            io.unobserve(target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => io.observe(el));
+    };
+
+    // Initialize on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initContact);
+    } else {
+      initContact();
+    }
+
+    // Theme Customizer events
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        initContact();
+        const container = document.getElementById('noor-contact-{{ section.id }}');
+        if (container) {
+          container.querySelectorAll('.noor-contact__reveal').forEach(el => {
+            el.style.opacity = '1';
+            el.style.filter = 'blur(0)';
+            el.style.transform = 'translateY(0) scale(1)';
+          });
+        }
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Noor Contact Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Aesthetic Copy Settings"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow tag text",
+      "default": "We'd Love To Hear From You"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Contact Us"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Paragraph intro text",
+      "default": "Whether you're searching for the perfect piece, planning a bespoke creation, or need assistance with an order, our jewellery specialists are here to help. Reach out and experience the refined service of Noor Jewellery."
+    },
+    {
+      "type": "header",
+      "content": "Email Column Details"
+    },
+    {
+      "type": "text",
+      "id": "email_title",
+      "label": "Email block title",
+      "default": "Email Us"
+    },
+    {
+      "type": "textarea",
+      "id": "email_text",
+      "label": "Email details description",
+      "default": "support@noorjewellery.com\nconcierge@noorjewellery.com"
+    },
+    {
+      "type": "header",
+      "content": "Phone Column Details"
+    },
+    {
+      "type": "text",
+      "id": "phone_title",
+      "label": "Phone block title",
+      "default": "Call Us"
+    },
+    {
+      "type": "textarea",
+      "id": "phone_text",
+      "label": "Phone details description",
+      "default": "+91 98765 43210\nMonday – Saturday, 10 AM – 7 PM"
+    },
+    {
+      "type": "header",
+      "content": "Theme Styling Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_original_fonts",
+      "label": "Use original luxury font stack",
+      "default": true,
+      "info": "Applies Italiana and Jost font styling."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FBF8F3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#2F2F2F"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Gold accent color highlights",
+      "default": "#B49A7A"
+    }
+  ]
+}
+{% endschema %}

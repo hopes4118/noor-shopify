@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "noor-privacy-policy",
+      "blocks": {
+        "privacy_1": {
+          "type": "privacy_card",
+          "settings": {
+            "title": "Data Protection",
+            "text": "Your personal details are securely encrypted and never shared without consent."
+          }
+        },
+        "privacy_2": {
+          "type": "privacy_card",
+          "settings": {
+            "title": "Transparent Use",
+            "text": "We only use your information to enhance your shopping experience and service quality."
+          }
+        },
+        "privacy_3": {
+          "type": "privacy_card",
+          "settings": {
+            "title": "Secure Payments",
+            "text": "All transactions are processed through industry-standard secure payment gateways."
+          }
+        },
+        "privacy_4": {
+          "type": "privacy_card",
+          "settings": {
+            "title": "Your Rights",
+            "text": "You may request access, updates, or deletion of your personal data anytime."
+          }
+        }
+      },
+      "block_order": [
+        "privacy_1",
+        "privacy_2",
+        "privacy_3",
+        "privacy_4"
+      ],
+      "settings": {
+        "eyebrow": "Your Trust Matters",
+        "heading": "Privacy Policy",
+        "description": "At Noor Jewellery, we value elegance not only in our creations but also in how we handle your trust. This Privacy Policy explains how your personal data is collected, protected, and respected across our services.",
+        "use_original_fonts": true,
+        "background_color": "#FBF8F3",
+        "text_color": "#2F2F2F",
+        "accent_color": "#B49A7A"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,325 @@
+{%- if section.settings.use_original_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<section
+  id="noor-privacy-{{ section.id }}"
+  class="noor-privacy"
+  style="
+    --noor-privacy-bg: {{ section.settings.background_color }};
+    --noor-privacy-text-color: {{ section.settings.text_color }};
+    --noor-privacy-accent-color: {{ section.settings.accent_color }};
+    {%- if section.settings.use_original_fonts -%}
+      --noor-font-serif: 'Italiana', serif;
+      --noor-font-sans: 'Jost', sans-serif;
+    {%- else -%}
+      --noor-font-serif: var(--font-heading-family);
+      --noor-font-sans: var(--font-body-family);
+    {%- endif -%}
+  "
+>
+  <div class="noor-privacy__container">
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="noor-privacy__badge noor-privacy__reveal">{{ section.settings.eyebrow | escape }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="noor-privacy__title noor-privacy__reveal noor-privacy__reveal--d1">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.description != blank -%}
+      <p class="noor-privacy__intro noor-privacy__reveal noor-privacy__reveal--d2">
+        {{ section.settings.description | escape | newline_to_br }}
+      </p>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="noor-privacy__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.title != blank or block.settings.text != blank -%}
+            <div class="noor-privacy__box noor-privacy__reveal" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}
+                <h3>{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p>{{ block.settings.text | escape | newline_to_br }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.noor-privacy {
+  --noor-privacy-ease: cubic-bezier(.16, 1, .3, 1);
+  --noor-privacy-gold: #B49A7A;
+  --noor-privacy-charcoal: #2F2F2F;
+  --noor-privacy-ivory: #FBF8F3;
+
+  background: var(--noor-privacy-bg, var(--noor-privacy-ivory));
+  color: var(--noor-privacy-text-color, var(--noor-privacy-charcoal));
+  padding: 110px clamp(24px, 6vw, 96px);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background accent glow */
+.noor-privacy::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(180, 154, 122, 0.08), transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.noor-privacy__container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.noor-privacy__badge {
+  display: inline-block;
+  font-family: var(--noor-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--noor-privacy-accent-color, var(--noor-privacy-gold));
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.noor-privacy__title {
+  font-family: var(--noor-font-serif);
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 400;
+  color: currentColor;
+  margin: 0 0 25px 0;
+}
+
+.noor-privacy__intro {
+  font-family: var(--noor-font-sans);
+  font-size: 17px;
+  line-height: 1.9;
+  color: currentColor;
+  opacity: 0.8;
+  max-width: 780px;
+  margin: 0 auto 60px;
+}
+
+/* Privacy Grid */
+.noor-privacy__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+  margin-top: 40px;
+}
+
+.noor-privacy__box {
+  background: transparent;
+  border: 1px solid rgba(180, 154, 122, 0.15);
+  padding: 35px 30px;
+  text-align: left;
+  transition: transform 0.4s var(--noor-privacy-ease), box-shadow 0.4s var(--noor-privacy-ease), border-color 0.4s var(--noor-privacy-ease);
+}
+
+.noor-privacy__box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+  border-color: var(--noor-privacy-accent-color, var(--noor-privacy-gold));
+}
+
+.noor-privacy__box h3 {
+  font-family: var(--noor-font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 12px 0;
+  color: currentColor;
+}
+
+.noor-privacy__box p {
+  font-family: var(--noor-font-sans);
+  font-size: 15px;
+  line-height: 1.8;
+  color: currentColor;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* Responsive Grid collapsing */
+@media (max-width: 900px) {
+  .noor-privacy__grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .noor-privacy__title {
+    font-size: 38px;
+  }
+}
+
+/* Scroll reveal animations with standard visibility fallback */
+.noor-privacy__reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noor-privacy__reveal {
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+{% endstylesheet %}
+
+<script>
+  (function() {
+    const initPrivacy = () => {
+      const container = document.getElementById('noor-privacy-{{ section.id }}');
+      if (!container) return;
+
+      const reveals = container.querySelectorAll('.noor-privacy__reveal');
+      
+      // Initialize transitions safely
+      reveals.forEach(el => {
+        el.style.opacity = '0';
+        el.style.filter = 'blur(10px)';
+        el.style.transform = 'translateY(28px) scale(1.015)';
+        el.style.transition = 'opacity 1.15s cubic-bezier(.16, 1, .3, 1), filter 1.15s cubic-bezier(.16, 1, .3, 1), transform 1.15s cubic-bezier(.16, 1, .3, 1)';
+        el.style.willChange = 'opacity, filter, transform';
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            target.style.opacity = '1';
+            target.style.filter = 'blur(0)';
+            target.style.transform = 'translateY(0) scale(1)';
+            io.unobserve(target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => io.observe(el));
+    };
+
+    // Initialize on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPrivacy);
+    } else {
+      initPrivacy();
+    }
+
+    // Theme Customizer sync
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        initPrivacy();
+        const container = document.getElementById('noor-privacy-{{ section.id }}');
+        if (container) {
+          container.querySelectorAll('.noor-privacy__reveal').forEach(el => {
+            el.style.opacity = '1';
+            el.style.filter = 'blur(0)';
+            el.style.transform = 'translateY(0) scale(1)';
+          });
+        }
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Noor Privacy Policy",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Aesthetic Copy Settings"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow tag text",
+      "default": "Your Trust Matters"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Paragraph intro text",
+      "default": "At Noor Jewellery, we value elegance not only in our creations but also in how we handle your trust. This Privacy Policy explains how your personal data is collected, protected, and respected across our services."
+    },
+    {
+      "type": "header",
+      "content": "Theme Styling Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_original_fonts",
+      "label": "Use original luxury font stack",
+      "default": true,
+      "info": "Applies Italiana and Jost font styling."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FBF8F3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#2F2F2F"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Gold accent color highlights",
+      "default": "#B49A7A"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "privacy_card",
+      "name": "Privacy policy block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Metric title heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Metric details paragraph copy"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

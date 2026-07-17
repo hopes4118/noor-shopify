@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "noor-about-page",
+      "blocks": {
+        "step_1": {
+          "type": "timeline_milestone",
+          "settings": {
+            "year": "2015",
+            "title": "The Beginning",
+            "text": "Noor was founded with a vision to create jewellery that blends timeless elegance with exceptional craftsmanship."
+          }
+        },
+        "step_2": {
+          "type": "timeline_milestone",
+          "settings": {
+            "year": "2018",
+            "title": "Signature Collections",
+            "text": "Our first luxury collections introduced refined designs inspired by heritage, art, and modern sophistication."
+          }
+        },
+        "step_3": {
+          "type": "timeline_milestone",
+          "settings": {
+            "year": "2021",
+            "title": "Growing Worldwide",
+            "text": "Noor expanded its presence internationally, serving clients who value exclusivity, beauty, and impeccable quality."
+          }
+        },
+        "step_4": {
+          "type": "timeline_milestone",
+          "settings": {
+            "year": "Today",
+            "title": "The Noor Legacy",
+            "text": "We continue crafting meaningful pieces designed to celebrate life's most memorable moments and future generations."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "intro_eyebrow": "The Story of Noor",
+        "intro_heading": "About Us",
+        "intro_text": "Noor Jewellery is a celebration of timeless craftsmanship, refined luxury, and meaningful design. Every creation is thoughtfully crafted to embody elegance, individuality, and enduring beauty. Inspired by the harmony of tradition and contemporary artistry, Noor offers jewellery that transcends trends and becomes part of life's most treasured moments. Our passion lies in creating pieces that not only elevate personal style but also tell stories that last for generations.",
+        "journey_eyebrow": "Our Heritage",
+        "journey_heading": "Our Journey",
+        "use_original_fonts": true,
+        "background_color": "#FBF8F3",
+        "text_color": "#2F2F2F",
+        "accent_color": "#B49A7A"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

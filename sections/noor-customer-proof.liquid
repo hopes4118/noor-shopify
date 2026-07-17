@@ -1,0 +1,278 @@
+<section
+  id="noor-proof-{{ section.id }}"
+  class="noor-proof"
+  style="
+    --noor-proof-bg: {{ section.settings.background_color }};
+    --noor-proof-text-color: {{ section.settings.text_color }};
+    --noor-proof-border-color: {{ section.settings.border_color }};
+    --noor-proof-eyebrow-color: {{ section.settings.eyebrow_color }};
+    {%- if section.settings.use_original_fonts -%}
+      --noor-font-serif-italic: 'Cormorant Garamond', serif;
+      --noor-font-sans: 'Jost', sans-serif;
+    {%- else -%}
+      --noor-font-serif-italic: var(--font-heading-family);
+      --noor-font-sans: var(--font-body-family);
+    {%- endif -%}
+  "
+>
+  <div class="noor-proof__container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="noor-proof__eyebrow noor-proof__reveal">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="noor-proof__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.quote != blank or block.settings.author != blank -%}
+            <div class="noor-proof__card noor-proof__reveal" {{ block.shopify_attributes }}>
+              {%- if block.settings.quote != blank -%}
+                <p class="noor-proof__quote">"{{ block.settings.quote | escape }}"</p>
+              {%- endif -%}
+              {%- if block.settings.author != blank -%}
+                <p class="noor-proof__author">{{ block.settings.author | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.noor-proof {
+  --noor-proof-ease: cubic-bezier(.16, 1, .3, 1);
+
+  background: var(--noor-proof-bg, #FBF8F3);
+  color: var(--noor-proof-text-color, #24211B);
+  padding: clamp(80px, 12vw, 160px) clamp(24px, 6vw, 96px);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.noor-proof__container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.noor-proof__eyebrow {
+  margin: 0 0 32px 0;
+  font-family: var(--noor-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--noor-proof-eyebrow-color, #A3813E);
+}
+
+.noor-proof__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+}
+
+.noor-proof__card {
+  border-top: 1px solid var(--noor-proof-border-color, #E2D9C7);
+  padding-top: 24px;
+}
+
+.noor-proof__quote {
+  margin: 0 0 18px 0;
+  font-family: var(--noor-font-serif-italic);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.55;
+  color: currentColor;
+}
+
+.noor-proof__author {
+  margin: 0;
+  font-family: var(--noor-font-sans);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.7;
+}
+
+/* Responsive collapsing */
+@media (max-width: 860px) {
+  .noor-proof__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* Scroll reveal animations with standard visibility fallback */
+.noor-proof__reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noor-proof__reveal {
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+{% endstylesheet %}
+
+<script>
+  (function() {
+    const initProof = () => {
+      const container = document.getElementById('noor-proof-{{ section.id }}');
+      if (!container) return;
+
+      const reveals = container.querySelectorAll('.noor-proof__reveal');
+      
+      // Initialize hidden layout states safely
+      reveals.forEach(el => {
+        el.style.opacity = '0';
+        el.style.filter = 'blur(10px)';
+        el.style.transform = 'translateY(28px) scale(1.015)';
+        el.style.transition = 'opacity 1.15s cubic-bezier(.16, 1, .3, 1), filter 1.15s cubic-bezier(.16, 1, .3, 1), transform 1.15s cubic-bezier(.16, 1, .3, 1)';
+        el.style.willChange = 'opacity, filter, transform';
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            target.style.opacity = '1';
+            target.style.filter = 'blur(0)';
+            target.style.transform = 'translateY(0) scale(1)';
+            io.unobserve(target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+
+      reveals.forEach(el => io.observe(el));
+    };
+
+    // Initialize on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProof);
+    } else {
+      initProof();
+    }
+
+    // Theme Customizer sync
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        initProof();
+        const container = document.getElementById('noor-proof-{{ section.id }}');
+        if (container) {
+          container.querySelectorAll('.noor-proof__reveal').forEach(el => {
+            el.style.opacity = '1';
+            el.style.filter = 'blur(0)';
+            el.style.transform = 'translateY(0) scale(1)';
+          });
+        }
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Noor Customer Proof",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Aesthetic Copy Settings"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow tag text",
+      "default": "In the wild"
+    },
+    {
+      "type": "header",
+      "content": "Theme Styling Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_original_fonts",
+      "label": "Use original luxury font stack",
+      "default": true,
+      "info": "Applies Cormorant Garamond and Jost font styling."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FBF8F3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#24211B"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Cards top border color",
+      "default": "#E2D9C7"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#A3813E"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "proof_card",
+      "name": "Testimonial Card",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote statement text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Quote author metadata (e.g. MAREN — SEATTLE)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Noor Customer Proof",
+      "blocks": [
+        {
+          "type": "proof_card",
+          "settings": {
+            "quote": "It's the only necklace I haven't taken off since it arrived.",
+            "author": "Maren — Seattle"
+          }
+        },
+        {
+          "type": "proof_card",
+          "settings": {
+            "quote": "Photos don't do the weight of it justice. It feels substantial.",
+            "author": "Priya — Austin"
+          }
+        },
+        {
+          "type": "proof_card",
+          "settings": {
+            "quote": "I get asked about it constantly, and I love that I can just say I found it.",
+            "author": "Devon — Toronto"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

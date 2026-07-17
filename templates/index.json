@@ -12,6 +12,12 @@
     "noor_hero": {
       "type": "noor-hero",
       "settings": {
+        "use_original_fonts": true,
+        "enable_light_catch": true,
+        "enable_parallax": true,
+        "show_header": true,
+        "header_logo": "",
+        "header_menu": "",
         "desktop_image": "shopify://shop_images/hero-section.avif",
         "mobile_image": "shopify://shop_images/hero-section.avif",
         "image_description": "",
@@ -31,37 +37,220 @@
         "scroll_cue_label": "Enter"
       }
     },
+    "noor_manifesto": {
+      "type": "noor-manifesto",
+      "settings": {
+        "quote": "The best pieces don't ask for attention. They reward it.",
+        "show_hairline": true,
+        "use_original_fonts": true,
+        "background_color": "#fbf8f3",
+        "text_color": "#24211b",
+        "accent_color": "#a3813e"
+      }
+    },
+    "noor_about": {
+      "type": "noor-about",
+      "settings": {
+        "image": "shopify://shop_images/hero-section.avif",
+        "layout_direction": "image_left",
+        "eyebrow": "About",
+        "heading": "Not another jewellery brand.",
+        "text": "NOOR isn't a house with a hundred-year story. We're a small team who got tired of choosing between pieces that looked considered and pieces we could actually afford. We work with a short list of ateliers and material partners, test everything on our own hands and ears first, and only release what earns a place in permanent rotation.",
+        "use_original_fonts": true,
+        "background_color": "#f1e9dc",
+        "text_color": "#24211b",
+        "eyebrow_color": "#a3813e"
+      }
+    },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
         "collection": "all",
         "products_to_show": 8,
+        "eyebrow": "Collections",
         "title": "Featured products",
-        "heading_size": "h2",
         "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": false,
-        "full_width": false,
         "show_view_all": true,
-        "view_all_style": "solid",
-        "color_scheme": "scheme-1",
         "image_ratio": "adapt",
-        "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
+        "use_original_fonts": true,
+        "background_color": "#fbf8f3",
+        "text_color": "#24211b",
         "padding_top": 44,
         "padding_bottom": 36
+      }
+    },
+    "noor_materials": {
+      "type": "noor-materials",
+      "blocks": {
+        "spec_1": {
+          "type": "spec_item",
+          "settings": {
+            "text": "Sterling silver, 14k gold vermeil, and solid 14k gold — no base metal is ever labelled as something it isn't."
+          }
+        },
+        "spec_2": {
+          "type": "spec_item",
+          "settings": {
+            "text": "Gold vermeil pieces carry a minimum 2.5 micron plating, above the industry standard of 2.5 microns for the \"vermeil\" name to apply."
+          }
+        },
+        "spec_3": {
+          "type": "spec_item",
+          "settings": {
+            "text": "Stone-set pieces disclose whether stones are natural, lab-grown, or simulated — every listing states which, plainly."
+          }
+        },
+        "spec_4": {
+          "type": "spec_item",
+          "settings": {
+            "text": "Every order ships with its material spec sheet, not just a gift box."
+          }
+        }
+      },
+      "block_order": [
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hero-section.avif",
+        "eyebrow": "Materials",
+        "heading": "What's actually in it.",
+        "description": "No mystery metal, no vague \"gold-toned.\" Every listing states exactly what a piece is made of, so you know precisely what you're buying and wearing.",
+        "use_original_fonts": true,
+        "background_color": "#0c0b09",
+        "text_color": "#fbf8f3",
+        "eyebrow_color": "#c9a96a"
+      }
+    },
+    "noor_trust": {
+      "type": "noor-trust-grid",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_card",
+          "settings": {
+            "title": "Shipping",
+            "text": "Insured, tracked delivery on every order, in discreet unbranded packaging."
+          }
+        },
+        "trust_2": {
+          "type": "trust_card",
+          "settings": {
+            "title": "Returns",
+            "text": "30 days to return or exchange, no restocking fee, no interrogation."
+          }
+        },
+        "trust_3": {
+          "type": "trust_card",
+          "settings": {
+            "title": "Hallmark",
+            "text": "Every piece stamped with its purity and material origin, as required by law."
+          }
+        },
+        "trust_4": {
+          "type": "trust_card",
+          "settings": {
+            "title": "Care",
+            "text": "A care card ships with every order — how to store it, clean it, and keep it."
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {
+        "eyebrow": "Before you order",
+        "use_original_fonts": true,
+        "background_color": "#fbf8f3",
+        "text_color": "#24211b",
+        "border_color": "#e2d9c7",
+        "eyebrow_color": "#a3813e"
+      }
+    },
+    "noor_lifestyle": {
+      "type": "noor-lifestyle-banner",
+      "settings": {
+        "image": "shopify://shop_images/hero-section.avif",
+        "quote": "Worn on ordinary days. That's the point.",
+        "enable_parallax": true,
+        "use_original_fonts": true,
+        "section_height": "88vh",
+        "scrim_opacity": 70,
+        "text_color": "#ffffff"
+      }
+    },
+    "noor_proof": {
+      "type": "noor-customer-proof",
+      "blocks": {
+        "proof_1": {
+          "type": "proof_card",
+          "settings": {
+            "quote": "It's the only necklace I haven't taken off since it arrived.",
+            "author": "Maren — Seattle"
+          }
+        },
+        "proof_2": {
+          "type": "proof_card",
+          "settings": {
+            "quote": "Photos don't do the weight of it justice. It feels substantial.",
+            "author": "Priya — Austin"
+          }
+        },
+        "proof_3": {
+          "type": "proof_card",
+          "settings": {
+            "quote": "I get asked about it constantly, and I love that I can just say I found it.",
+            "author": "Devon — Toronto"
+          }
+        }
+      },
+      "block_order": [
+        "proof_1",
+        "proof_2",
+        "proof_3"
+      ],
+      "settings": {
+        "eyebrow": "In the wild",
+        "use_original_fonts": true,
+        "background_color": "#fbf8f3",
+        "text_color": "#24211b",
+        "border_color": "#e2d9c7",
+        "eyebrow_color": "#a3813e"
+      }
+    },
+    "noor_cta": {
+      "type": "noor-final-cta",
+      "settings": {
+        "heading": "Come see for yourself.",
+        "description": "New arrivals, quietly, once a month. No noise in between.",
+        "input_placeholder": "Your email",
+        "button_label": "Notify me",
+        "link_label": "Shop the collection",
+        "link_url": "shopify://collections/all",
+        "use_original_fonts": true,
+        "background_color": "#0c0b09",
+        "text_color": "#ffffff",
+        "accent_color": "#c9a96a"
       }
     }
   },
   "order": [
     "noor_hero",
-    "featured_collection"
+    "noor_manifesto",
+    "noor_about",
+    "featured_collection",
+    "noor_materials",
+    "noor_trust",
+    "noor_lifestyle",
+    "noor_proof",
+    "noor_cta"
   ]
 }

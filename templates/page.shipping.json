@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "noor-shipping-policy",
+      "blocks": {
+        "ship_1": {
+          "type": "shipping_card",
+          "settings": {
+            "title": "Fully Insured Transit",
+            "text": "Every Noor order is fully insured during transit to protect against theft, loss, or damage, ensuring absolute peace of mind."
+          }
+        },
+        "ship_2": {
+          "type": "shipping_card",
+          "settings": {
+            "title": "Discreet Packaging",
+            "text": "To guarantee security and element of surprise, your purchase is delivered in unbranded, discreet outer packaging with no mention of Noor."
+          }
+        },
+        "ship_3": {
+          "type": "shipping_card",
+          "settings": {
+            "title": "Delivery Timelines",
+            "text": "Standard orders are dispatched within 2-3 business days. Domestic delivery takes 3-5 business days, while international transit spans 5-10 business days."
+          }
+        },
+        "ship_4": {
+          "type": "shipping_card",
+          "settings": {
+            "title": "Signature Required",
+            "text": "For security reasons, all Noor deliveries require an adult signature upon receipt. Packages will not be left unattended at delivery addresses."
+          }
+        }
+      },
+      "block_order": [
+        "ship_1",
+        "ship_2",
+        "ship_3",
+        "ship_4"
+      ],
+      "settings": {
+        "eyebrow": "Discreet Logistics",
+        "heading": "Shipping & Delivery",
+        "description": "At Noor Jewellery, we understand that exceptional creations require exceptional handling. Every order is packaged with utmost care and dispatched via insured, tracked courier services to ensure your purchase arrives securely and promptly.",
+        "use_original_fonts": true,
+        "background_color": "#FBF8F3",
+        "text_color": "#2F2F2F",
+        "accent_color": "#B49A7A"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

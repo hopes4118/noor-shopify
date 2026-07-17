@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "noor-terms-conditions",
+      "blocks": {
+        "term_1": {
+          "type": "term_card",
+          "settings": {
+            "title": "Terms of Use",
+            "text": "By accessing and placing an order with Noor Jewellery, you agree to be bound by our standard terms and user guidelines."
+          }
+        },
+        "term_2": {
+          "type": "term_card",
+          "settings": {
+            "title": "Intellectual Property",
+            "text": "All designs, custom creations, imagery, and copy on this platform remain the exclusive intellectual property of Noor Jewellery."
+          }
+        },
+        "term_3": {
+          "type": "term_card",
+          "settings": {
+            "title": "Liabilities & Care",
+            "text": "Noor holds no liability for damages resulting from improper care, accidental damage, or modifications made outside our boutique."
+          }
+        },
+        "term_4": {
+          "type": "term_card",
+          "settings": {
+            "title": "Governing Law",
+            "text": "Any disputes or agreements arising from transactions with Noor Jewellery shall be governed by and construed in accordance with local regulations."
+          }
+        }
+      },
+      "block_order": [
+        "term_1",
+        "term_2",
+        "term_3",
+        "term_4"
+      ],
+      "settings": {
+        "eyebrow": "User Agreement",
+        "heading": "Terms & Conditions",
+        "description": "At Noor Jewellery, we hold our service, craftsmanship, and relationship with our clients to the highest standards. These Terms and Conditions outline the guidelines, responsibilities, and mutual agreements that govern your experience with Noor.",
+        "use_original_fonts": true,
+        "background_color": "#FBF8F3",
+        "text_color": "#2F2F2F",
+        "accent_color": "#B49A7A"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

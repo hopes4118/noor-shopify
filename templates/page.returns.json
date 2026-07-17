@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "noor-returns-policy",
+      "blocks": {
+        "policy_1": {
+          "type": "policy_card",
+          "settings": {
+            "title": "30 Day Returns",
+            "text": "Eligible jewellery may be returned within 30 days from the date of delivery."
+          }
+        },
+        "policy_2": {
+          "type": "policy_card",
+          "settings": {
+            "title": "Original Condition",
+            "text": "Items must be unworn, undamaged, and returned with original packaging and certificates."
+          }
+        },
+        "policy_3": {
+          "type": "policy_card",
+          "settings": {
+            "title": "Easy Return Process",
+            "text": "Contact our client services team to initiate a return and receive return instructions."
+          }
+        },
+        "policy_4": {
+          "type": "policy_card",
+          "settings": {
+            "title": "Refunds & Exchanges",
+            "text": "Once approved, refunds or exchanges will be processed promptly according to our policy."
+          }
+        }
+      },
+      "block_order": [
+        "policy_1",
+        "policy_2",
+        "policy_3",
+        "policy_4"
+      ],
+      "settings": {
+        "eyebrow": "Shop With Confidence",
+        "heading": "30 Days Return Policy",
+        "description": "At Noor Jewellery, your satisfaction is our priority. If you are not completely delighted with your purchase, you may return eligible items within 30 days of delivery for an exchange, store credit, or refund, subject to our return conditions. Every return is handled with the same care and attention as our finest creations.",
+        "use_original_fonts": true,
+        "background_color": "#FBF8F3",
+        "text_color": "#2F2F2F",
+        "accent_color": "#B49A7A"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

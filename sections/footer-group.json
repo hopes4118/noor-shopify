@@ -11,25 +11,55 @@
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
-    "footer": {
-      "type": "footer",
+    "noor_footer_pmE7eq": {
+      "type": "noor-footer",
+      "blocks": {
+        "menu_7Bp3aa": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "menu_FqAJH4": {
+          "type": "menu",
+          "settings": {
+            "heading": "About",
+            "menu": "footer"
+          }
+        },
+        "menu_pLbFTX": {
+          "type": "menu",
+          "settings": {
+            "heading": "ASSISTANCE",
+            "menu": "policies-menu"
+          }
+        }
+      },
+      "block_order": [
+        "menu_7Bp3aa",
+        "menu_FqAJH4",
+        "menu_pLbFTX"
+      ],
+      "name": "Noor Footer",
       "settings": {
-        "color_scheme": "scheme-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
+        "brand_logo": "NOOR",
+        "tagline": "Jewellery, considered. Designed in small batches, worn without apology.",
         "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
+        "show_privacy_terms": true,
+        "privacy_link": "/pages/privacy-policy?view=privacy",
+        "terms_link": "/pages/terms?view=terms",
         "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "use_original_fonts": true,
+        "background_color": "#f1e9dc",
+        "text_color": "#24211b",
+        "accent_color": "#a3813e",
+        "sub_text_color": "#6e6656",
+        "border_color": "#e2d9c7"
       }
     }
   },
   "order": [
-    "footer"
+    "noor_footer_pmE7eq"
   ]
 }
